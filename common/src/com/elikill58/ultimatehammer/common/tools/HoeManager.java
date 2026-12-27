@@ -105,7 +105,6 @@ public class HoeManager extends UltimateToolType implements Listeners {
 		int x1 = loc.getBlockX(), x2 = x1;
 		int y1 = loc.getBlockY(), y2 = y1;
 		int z1 = loc.getBlockZ(), z2 = z1;
-		Adapter.getAdapter().debug("Bases: " + size + " > " + x1 + ", " + y1 + ", " + z2);
 		if (Math.abs(p.getLocation().getPitch()) <= 30 && plantableType.isVertical()) {
 			y1 -= size;
 			y2 += size;
@@ -130,10 +129,13 @@ public class HoeManager extends UltimateToolType implements Listeners {
 			for (int y = y1; y <= y2; y++) {
 				for (int z = z1; z <= z2; z++) {
 					Block checking = w.getBlockAt(x, y, z); // get new block
-					if (WorldRegionBypass.cannotBuild(p, tool, checking.getLocation())) // not allowed to build
+					if (WorldRegionBypass.cannotBuild(p, tool, checking.getLocation())) { // not allowed to build
+						Adapter.getAdapter().debug("Cannot build at " + x + ", " + y + ", " + z);
 						continue;
+					}
 					BlockFace facing = checking.getBlockData().getFacing();
 					Block dirt = checking.getRelative(facing == null ? (plantableType.isVertical() ? BlockFace.SELF : BlockFace.DOWN) : facing); // get dirt below
+					Adapter.getAdapter().debug("Allowed to build at " + x + ", " + y + ", " + z + ", facing: " + facing + ", dirt: " + dirt.getType());
 					if (!plantableType.getMaterial().contains(dirt.getType())) // near to invalid block (sand, gravel etc)
 						continue;
 					if (dirt.getType().equals(Materials.GRASS) || dirt.getType().equals(Materials.DIRT)) {
@@ -215,6 +217,7 @@ public class HoeManager extends UltimateToolType implements Listeners {
 				}
 			}
 		}
+		Adapter.getAdapter().debug("Count of block edited: " + count);
 		if (count > 0 && !inHand.isUnbreakable()) {
 			count /= (inHand.getEnchantLevel(Enchantment.UNBREAKING) + 1);
 			if (count < 1)

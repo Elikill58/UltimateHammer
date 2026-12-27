@@ -29,7 +29,10 @@ public class WorldRegionBypass {
 				Adapter.getAdapter().getLogger().info("Region bypass enabled, in " + REGIONS_BYPASS.size() + " regions/worlds.");
 		} else
 			IS_ENABLED = false;
-		
+		BUILD_CHECKER.add((p, loc) -> {
+			String id = loc.getBlock().getType().getId().toUpperCase();
+			return !id.contains("PLAYER_HEAD") && !id.contains("PLAYER_WALL_HEAD");
+		});
 	}
 	
 	public static boolean cannotBuild(Player p, UltimateTool uh, Location loc) {
